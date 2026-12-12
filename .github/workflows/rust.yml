@@ -109,6 +109,9 @@ jobs:
         run: |
           echo "VCPKG_ROOT=$env:VCPKG_INSTALLATION_ROOT" >> $env:GITHUB_ENV
           & "$env:VCPKG_INSTALLATION_ROOT\vcpkg.exe" install sqlite3:x64-windows-static-md
+      - name: Check Turso with only FTS enabled
+        if: runner.os == 'Linux'
+        run: cargo +stable check --locked -p turso --no-default-features --features fts
       - name: Build
         run: cargo build --verbose --locked --all-features
       - name: Test (nextest with coverage)
